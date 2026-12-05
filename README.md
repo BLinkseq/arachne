@@ -5,7 +5,7 @@
 Arachne is the platform-agnostic successor to the [Lariat](https://github.com/10XGenomics/lariat) and [EMA](https://github.com/arshajii/ema)
 aligners for barcoded linked reads. Both were originally written for the 10X Genomics GEMcode platform, which was discontinued in 2019
 and Arachne drops support for 10X-style data in favor of a [standard linked-read data format](#standard-input-file-format).
-Conversion to standard format from TELLseq, Haplotagging, 10X, and stLFR are provided in [Djinn](https://github.com/pdimens/djinn).
+Conversion to standard format from TELLseq, Haplotagging, 10X, and stLFR are provided in [Djinn](https://github.com/blinkseq/djinn).
 See the documentation for the full description of Lariat and EMA and the rationale behind Arachne.
 
 ## Status
@@ -47,7 +47,7 @@ Requires:
   automatically when building; without it indexing is single-threaded
 
 ```bash
-git clone --recursive https://github.com/pdimens/arachne.git
+git clone --recursive https://github.com/blinkseq/arachne.git
 cd arachne
 make           # Build arachne
 bin/arachne    # Show help
@@ -56,7 +56,7 @@ bin/arachne    # Show help
 #### With pixi
 All the dependencies are provided, so it's just a matter of cloning and building.
 ```bash
-git clone --recursive https://github.com/pdimens/arachne.git
+git clone --recursive https://github.com/blinkseq/arachne.git
 cd arachne
 pixi run build
 ```
