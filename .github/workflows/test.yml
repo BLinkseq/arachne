@@ -45,7 +45,7 @@ jobs:
       - name: Index reference
         run: bin/arachne index test/hap1.fa
       - name: Preprocess data
-        run: bin/arachne prep alpha test/test.R{1,2}.fq.gz && zcat alpha.arachne.R1.fq.gz | head
+        run: bin/arachne prep alpha test/test.R{1,2}.fq.gz && zcat alpha.R1.fq.gz | head
       - name: Align default
         run: bin/arachne align -t 4 -s TestSample test/hap1.fa test/test.R{1,2}.fq.gz
       - name: Align with -C comments
