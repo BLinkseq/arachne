@@ -4,7 +4,7 @@ package optimizer
 
 import (
 	"math"
-	"math/rand"
+	"math/rand/v2"
 )
 
 type Optimizable interface {
@@ -12,8 +12,7 @@ type Optimizable interface {
 }
 
 func Optimize(current_model Optimizable, start_temp float64, temperature_steps int, steps_per_temp int) Optimizable {
-	var seed int64 = 1
-	var random = rand.New(rand.NewSource(seed))
+	var random = rand.New(rand.NewPCG(1, 0))
 	temp_steps := GetExponentialTemperatureSteps(start_temp, temperature_steps)
 
 	for temp_step := range temperature_steps {

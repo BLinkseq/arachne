@@ -2,7 +2,7 @@ package optimizer
 
 import (
 	"math"
-	"math/rand"
+	"math/rand/v2"
 	"testing"
 )
 
@@ -27,7 +27,7 @@ func TestGetExponentialTemperatureSteps(t *testing.T) {
 // A strictly better or equal move (log_p_next >= log_p_curr) must always be
 // accepted, regardless of temperature or randomness.
 func TestMoveAcceptanceAlwaysAcceptsBetterOrEqualMoves(t *testing.T) {
-	random := rand.New(rand.NewSource(1))
+	random := rand.New(rand.NewPCG(1, 0))
 	for _, temp := range []float64{0.0001, 1.0, 1000.0} {
 		accept := getMoveAcceptanceFunc(temp, random)
 		cases := []struct{ curr, next float64 }{
@@ -53,7 +53,7 @@ func TestMoveAcceptanceTemperatureEffect(t *testing.T) {
 	const curr, next = 0.0, -5.0 // next is strictly worse than curr
 
 	acceptanceRate := func(temp float64, seed int64) float64 {
-		random := rand.New(rand.NewSource(seed))
+		random := rand.New(rand.NewPCG(uint64(seed), 0))
 		accept := getMoveAcceptanceFunc(temp, random)
 		accepted := 0
 		for range trials {
