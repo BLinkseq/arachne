@@ -12,6 +12,7 @@ import (
 	"os"
 	"runtime"
 	"runtime/debug"
+	"slices"
 	"sort"
 	"sync"
 	"sync/atomic"
@@ -624,7 +625,7 @@ func estimateMapQualities(alignments [][]*Alignment, candidate_molecules []*Cand
 		}
 
 		//sort scores and limit analysis to top 15 scoring alignment pairs
-		sort.Float64s(scores)
+		slices.Sort(scores)
 		n := len(scores)
 		start := max(0, n-15)
 		// Scores are log10 probabilities. Over a long read they fall far
@@ -704,7 +705,7 @@ func (o Optimizer) GenerateMove(accept_move func(p_curr float64, p_next float64)
 	var sinkMolecule *CandidateMolecule
 	best_move := Move{score_change: -math.MaxFloat64}
 
-	for i := 0; i < len(o.candidate_molecules); i++ {
+	for i := range o.candidate_molecules {
 		if i == o.currentMoleculeMoveSource {
 			continue
 		}

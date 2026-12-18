@@ -34,13 +34,6 @@ func DifferentBarcode(a *[]byte, b *[]byte) bool {
 	return !bytes.Equal(*a, *b)
 }
 
-func Min(x, y int) int {
-	if x < y {
-		return x
-	}
-	return y
-}
-
 type FastQReader struct {
 	LastBarcode   []byte
 	Pending       *FastQRecord

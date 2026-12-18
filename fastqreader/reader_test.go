@@ -23,20 +23,6 @@ func TestDifferentBarcode(t *testing.T) {
 	}
 }
 
-func TestMin(t *testing.T) {
-	cases := []struct{ x, y, want int }{
-		{1, 2, 1},
-		{2, 1, 1},
-		{5, 5, 5},
-		{-1, 3, -1},
-	}
-	for _, c := range cases {
-		if got := Min(c.x, c.y); got != c.want {
-			t.Errorf("Min(%d, %d) = %d, want %d", c.x, c.y, got, c.want)
-		}
-	}
-}
-
 func newRecord(desc string) *fastx.Record {
 	return &fastx.Record{Desc: []byte(desc)}
 }

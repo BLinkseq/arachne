@@ -10,7 +10,7 @@ import (
 
 func fixCigar(in []uint32) []uint32 {
 	var out = make([]uint32, len(in))
-	for i := 0; i < len(in)/2; i++ {
+	for i := range len(in) / 2 {
 		idx := i * 2
 		if int(in[idx]) >= len(cigartable) {
 			panic(fmt.Sprintf("invalid BAM CIGAR operation code %d", in[idx]))
