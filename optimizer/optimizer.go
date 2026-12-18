@@ -28,8 +28,8 @@ func Optimize(current_model Optimizable, start_temp float64, temperature_steps i
 func getMoveAcceptanceFunc(temp float64, random *rand.Rand) func(log_p_curr float64, log_p_next float64) bool {
 	return func(log_p_curr float64, log_p_next float64) bool {
 		uniform_rand := random.Float64()
-		pc := log_p_curr - math.Max(log_p_curr, log_p_next) // having some problems with numerical stability so cheating this way, TODO fix this
-		pn := log_p_next - math.Max(log_p_curr, log_p_next)
+		pc := log_p_curr - max(log_p_curr, log_p_next) // having some problems with numerical stability so cheating this way, TODO fix this
+		pn := log_p_next - max(log_p_curr, log_p_next)
 		return math.Exp(-(math.Exp(pc)-math.Exp(pn))/temp) > uniform_rand
 	}
 }

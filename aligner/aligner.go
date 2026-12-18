@@ -644,7 +644,7 @@ func estimateMapQualities(alignments [][]*Alignment, candidate_molecules []*Cand
 			score := scoreAlignment(alignment, alignment.mate_alignment, log_molecule_penalty)
 			mapq := -10.0 * math.Log10(1.0-math.Exp((score-shift)*math.Ln10)/total_probability)
 			moleculeMapq := -10.0 * math.Log10(1.0-(1.0/alignment.sum_move_probability_change)) // method 2: molecule move probability normalization
-			mapq = math.Min(math.Min(mapq, moleculeMapq), 60.0)                                 // cap at q60
+			mapq = min(min(mapq, moleculeMapq), 60.0)                                           // cap at q60
 			if inCentromere(centromeres, alignment.contig, alignment.pos) {
 				mapq = 0.0
 			}

@@ -418,7 +418,7 @@ func emAssignMapq(read []emCand, chosen int, readsInCloud map[int]int, config *E
 	if best.gamma <= 0.999999 {
 		mapq = -10.0 * math.Log10(1.0-best.gamma)
 	}
-	mapq = math.Max(0, math.Min(mapq, config.scoreMapq(aln)))
+	mapq = max(0, min(mapq, config.scoreMapq(aln)))
 	if aln.pos == -1 {
 		mapq = 0
 	} else if inCentromere(centromeres, aln.contig, aln.pos) {

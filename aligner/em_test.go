@@ -94,7 +94,7 @@ func activeCount(alns []*Alignment) int {
 func TestEMResolvesRepeatTowardSupportedCloud(t *testing.T) {
 	setEMGlobals()
 	f := &emFixture{}
-	for i := 0; i < 40; i++ {
+	for i := range 40 {
 		f.addPair(i, "chr1", int64(1000+i*500))
 	}
 	// pair 40: read 1 is ambiguous, mate is only in the chr1 cloud
@@ -128,7 +128,7 @@ func TestEMResolvesRepeatTowardSupportedCloud(t *testing.T) {
 func TestEMSymmetricAmbiguityGivesLowMapq(t *testing.T) {
 	setEMGlobals()
 	f := &emFixture{}
-	for i := 0; i < 40; i++ {
+	for i := range 40 {
 		f.addPair(i, "chr1", int64(1000+i*500))
 	}
 	a := f.add(80, "chr3", 100, false)
@@ -156,7 +156,7 @@ func TestEMSymmetricAmbiguityGivesLowMapq(t *testing.T) {
 func TestEMUnmappedReadGetsMapqZero(t *testing.T) {
 	setEMGlobals()
 	f := &emFixture{}
-	for i := 0; i < 40; i++ {
+	for i := range 40 {
 		f.addPair(i, "chr1", int64(1000+i*500))
 	}
 	f.add(80, "", -1, false) // placeholder for a read BWA could not place
@@ -275,7 +275,7 @@ func TestEMAScoreMapqCeiling(t *testing.T) {
 func TestEMMapqCappedByAlignmentQuality(t *testing.T) {
 	setEMGlobals()
 	f := &emFixture{}
-	for i := 0; i < 40; i++ {
+	for i := range 40 {
 		f.addPair(i, "chr1", int64(1000+i*500))
 	}
 	bad := f.alignments[0][0]
@@ -295,7 +295,7 @@ func TestEMMapqCappedByAlignmentQuality(t *testing.T) {
 func TestEMCloudWeightBreaksTie(t *testing.T) {
 	setEMGlobals()
 	f := &emFixture{}
-	for i := 0; i < 40; i++ {
+	for i := range 40 {
 		f.addPair(i, "chr1", int64(1000+i*500))
 	}
 	in := f.add(80, "chr1", 5000, false)
@@ -349,7 +349,7 @@ func TestEMMoleculeMapqOnlyLowers(t *testing.T) {
 	dbg := false
 	debugPrintMove = &dbg
 	f := &emFixture{}
-	for i := 0; i < 40; i++ {
+	for i := range 40 {
 		f.addPair(i, "chr1", int64(1000+i*500))
 	}
 	f.add(80, "chr1", 5000, false) // repeat read: one copy in the crowded cloud...
