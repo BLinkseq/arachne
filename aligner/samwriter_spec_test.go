@@ -149,3 +149,29 @@ func TestBuildRecordWritesBarcodeValidityInVX(t *testing.T) {
 		}
 	}
 }
+
+// A split piece of a paired read is a chimeric part of that read, so it is
+// supplementary, as it is for a long read, and never secondary.
+func TestBuildRecordPairedSplitPieceIsSupplementary(t *testing.T) {
+	addComments := false
+	AddComments = &addComments
+	debugTags := false
+	contigs := specTestContigs(t, "chr1")
+
+	aln := newSAMSpecTestAlignment("read1", "chr1", 100, 110, 40)
+	mate := newSAMSpecTestAlignment("read1", "chr1", 200, 210, 40)
+	aln.mate_id, mate.mate_id = 0, 0
+	aln.mate_alignment, mate.mate_alignment = mate, aln
+	split := newSAMSpecTestAlignment("read1", "chr1", 5000, 5010, 30)
+	split.mate_id = 0
+	aln.secondary = split
+
+	rec := buildRecord(aln, aln, &debugTags, contigs)
+	if rec.Flags&(sam.Supplementary|sam.Secondary) != 0 {
+		t.Errorf("primary record flags %#x, want neither supplementary nor secondary", int(rec.Flags))
+	}
+	rec = buildRecord(split, aln, &debugTags, contigs)
+	if rec.Flags&sam.Supplementary == 0 || rec.Flags&sam.Secondary != 0 {
+		t.Errorf("paired split record flags %#x, want supplementary and not secondary", int(rec.Flags))
+	}
+}

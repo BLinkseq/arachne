@@ -2,6 +2,7 @@ package aligner
 
 import (
 	"math"
+	"strings"
 	"testing"
 
 	"arachne/fastqreader"
@@ -384,5 +385,44 @@ func TestEMMoleculeMapqOnlyLowers(t *testing.T) {
 	// a uniquely placed read in a well supported molecule stays confident
 	if got := f.alignments[0][0].mapq; got < 20 {
 		t.Errorf("unique read mapq = %d, want it to stay confident", got)
+	}
+}
+
+// The primary of a split read is soft clipped by definition. The clip penalty
+// alone must not pin it at MAPQ 0 once a split alignment explains the clip.
+func TestEMSplitPrimaryKeepsUnclippedMapq(t *testing.T) {
+	setEMGlobals()
+	f := &emFixture{}
+	for i := range 40 {
+		f.addPair(i, "chr1", int64(1000+i*500))
+	}
+	clipped := f.alignments[0][0]
+	clipped.matches, clipped.soft_clipped, clipped.soft_clipped_length = 99, 1, 51
+
+	runEM(f.alignments, f.positions(), DefaultEMConfig(-4.0))
+	if clipped.mapq != 0 {
+		t.Errorf("clipped mapq = %d, want 0 (60 - 51*1.52 < 0)", clipped.mapq)
+	}
+	if clipped.mapq_unclipped != 60 {
+		t.Errorf("unclipped mapq = %d, want 60", clipped.mapq_unclipped)
+	}
+
+	seq := []byte(strings.Repeat("A", 150))
+	clipped.read_seq = &seq
+	clipped.readmap_s, clipped.readmap_e = 0, 99
+	clipped.mate_alignment = &Alignment{contig: "chr2"}
+	split := &Alignment{contig: "chr1", pos: 90000, readmap_s: 99, readmap_e: 150, score: 40, read_seq: &seq}
+
+	// without a candidate for the clipped bases the MAPQ stays low
+	CheckSplitReads([][]*Alignment{{clipped}}, nil)
+	if clipped.mapq != 0 {
+		t.Errorf("mapq without a split = %d, want 0", clipped.mapq)
+	}
+	CheckSplitReads([][]*Alignment{{clipped, split}}, nil)
+	if clipped.secondary != split {
+		t.Fatal("split alignment was not linked to the primary")
+	}
+	if clipped.mapq != 60 {
+		t.Errorf("mapq with a split = %d, want 60", clipped.mapq)
 	}
 }

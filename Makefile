@@ -1,6 +1,6 @@
 export CGO_LDFLAGS = -L$(shell pwd)/gominibwa/minibwa
 
-VERSION=0.4.2
+VERSION=0.4.3
 
 all: arachne gominibwa/minibwa/libminibwa.a gominibwa/minibwa/minibwa
 

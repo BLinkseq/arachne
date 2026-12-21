@@ -133,6 +133,9 @@ func CheckSplitReads(reads [][]*Alignment, centromeres map[string]Region) {
 		split, second_best := GetSplitAlignment(active, readArray, centromeres)
 		active.secondary = split
 		if split != nil {
+			// The split alignment accounts for the clipped bases, so they
+			// should not count against the primary's MAPQ.
+			active.mapq = max(active.mapq, active.mapq_unclipped)
 			split.mapq_data = &MapQData{second_best_score: second_best, score: scoreAlignment(split, active.mate_alignment, 0.0)}
 			split.primary = active
 		}

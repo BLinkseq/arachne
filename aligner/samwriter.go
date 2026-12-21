@@ -94,11 +94,10 @@ func buildRecord(aln, primary *Alignment, debugTags *bool, contigs map[string]*s
 	}
 
 	if aln != primary {
-		if aln.single_end {
-			flags |= 2048 // a chimeric piece of a long read is supplementary
-		} else {
-			flags |= 256
-		}
+		// Only a split piece is ever written next to its primary. It is a
+		// chimeric part of the read, so SAM calls it supplementary (0x800), not
+		// secondary (0x100, an alternative placement of the same segment).
+		flags |= 2048
 	}
 
 	rec.Ref = ref

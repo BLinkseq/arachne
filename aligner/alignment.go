@@ -16,6 +16,7 @@ type Alignment struct {
 	read_seq                          *[]byte
 	read_qual                         *[]byte
 	mapq                              int
+	mapq_unclipped                    int // EM MAPQ without the soft-clip penalty; 0 unless EM ran
 	molecule_difference               float64
 	contig                            string
 	pos                               int64

@@ -159,7 +159,9 @@ func emMoleculeMapq(alignments, positions [][]*Alignment, config *EMConfig) {
 	setMoleculeDifferences(molecules, false)
 	estimateMapQualities(alignments, molecules, config.ImproperPenalty)
 	for a, m := range emMapq {
-		a.mapq = min(a.mapq, m)
+		rfa := a.mapq
+		a.mapq = min(rfa, m)
+		a.mapq_unclipped = min(rfa, a.mapq_unclipped)
 	}
 }
 
@@ -214,8 +216,16 @@ func (c *EMConfig) scoreMapq(aln *Alignment) float64 {
 		return 60.0
 	}
 	return 60.0 + float64(aln.mismatches)*math.Log10(c.ErrorRate) +
-		float64(aln.indels)*math.Log10(c.IndelRate) +
-		float64(aln.soft_clipped_length)*math.Log10(c.ClipRate)
+		float64(aln.indels)*math.Log10(c.IndelRate) + c.clipMapqPenalty(aln)
+}
+
+// clipMapqPenalty is the (non-positive) part of the MAPQ ceiling due to soft
+// clipping. A long read is exempt, as in scoreMapq.
+func (c *EMConfig) clipMapqPenalty(aln *Alignment) float64 {
+	if aln.single_end {
+		return 0
+	}
+	return float64(aln.soft_clipped_length) * math.Log10(c.ClipRate)
 }
 
 // Group candidate alignments into clouds. positions must be sorted by
@@ -418,13 +428,17 @@ func emAssignMapq(read []emCand, chosen int, readsInCloud map[int]int, config *E
 	if best.gamma <= 0.999999 {
 		mapq = -10.0 * math.Log10(1.0-best.gamma)
 	}
-	mapq = max(0, min(mapq, config.scoreMapq(aln)))
-	if aln.pos == -1 {
-		mapq = 0
-	} else if inCentromere(centromeres, aln.contig, aln.pos) {
-		mapq = 0
+	ceiling := config.scoreMapq(aln)
+	// Clipped bases of a split read are aligned by its split alignment, which
+	// CheckSplitReads only finds later. Keep the MAPQ without the clip penalty
+	// so the primary of a split read does not end up at MAPQ 0.
+	unclipped := max(0, min(mapq, ceiling-config.clipMapqPenalty(aln)))
+	mapq = max(0, min(mapq, ceiling))
+	if aln.pos == -1 || inCentromere(centromeres, aln.contig, aln.pos) {
+		mapq, unclipped = 0, 0
 	}
 	aln.mapq = int(mapq)
+	aln.mapq_unclipped = int(unclipped)
 
 	// runner-up candidate by responsibility
 	second := -1
