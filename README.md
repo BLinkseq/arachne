@@ -1,4 +1,10 @@
-![arachne_logo](docs/static/logo.png)
+![arachne_logo](docs/src/assets/logo.png)
+
+[![GitHub Release](https://img.shields.io/github/v/release/blinkseq/arachne?style=for-the-badge&logo=anaconda&logoColor=ffffff)](https://github.com/blinkseq/arachne/releases)
+[![documentation badge](https://img.shields.io/badge/read%20the-docs-fbab3a?style=for-the-badge&logo=quicklook&logoColor=ffffff)](https://blinkseq.github.io/arachne)
+[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/blinkseq/arachne/test.yml?style=for-the-badge&logo=cachet&logoColor=ffffff)](https://www.youtube.com/watch?v=F1qdBPlK9M4)
+[![Linked-Read Data Standard](https://custom-icon-badges.demolab.com/badge/-Standardized%20Data-8879b9?style=for-the-badge&logo=grapheneos&logoColor=ffffff)](https://blinkseq.github.io/lastq/)
+
 
 # Arachne linked-read aligner
 
