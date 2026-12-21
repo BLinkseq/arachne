@@ -15,7 +15,7 @@ var prep = &cobra.Command{
 	Short:   "Standardize FASTQ files and sort by BX barcode",
 	Example: "prep -t 12 sample1 smp1.R1.fq.gz smp1.R2.fq.gz",
 	Long: "Convert a pair of linked-read FASTQ files into standard format and sort by barcode, as required by arachne aligner. " +
-		"Include barcode list (or literal '10x' for embedded official 10X barcode list) if input is 10X data. Output is PREFIX.arachne.R[1|2].fq.gz.",
+		"Include barcode list (or literal '10x' for embedded official 10X barcode list) if input is 10X data. Output is PREFIX.R[1|2].fq.gz.",
 	DisableFlagsInUseLine: true,
 	SilenceUsage:          true,
 	Args: func(cmd *cobra.Command, args []string) error {
